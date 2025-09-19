@@ -19,9 +19,9 @@ app.add_middleware(
 )
 
 try:
-    obj = torch.load("Model", map_location="cpu")
+    obj = torch.load("Model.pkl", map_location="cpu")
 except Exception:
-    with open("Model", "rb") as f:
+    with open("Model.pkl", "rb") as f:
         obj = pickle.load(f)
 
 net = models.resnet50(pretrained=False)
